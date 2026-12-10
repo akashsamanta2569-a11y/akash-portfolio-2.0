@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import PortfolioIntro from "../components/PortfolioIntro";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Philosophy from "../components/Philosophy";
@@ -57,7 +58,7 @@ export default function Home() {
   }, []);
 
   return (
-    <div className="portfolio-app-root">
+    <PortfolioIntro>
       <Navbar />
       <main id="main-content">
         <Hero />
@@ -71,6 +72,6 @@ export default function Home() {
         <Contact />
       </main>
       <Footer />
-    </div>
+    </PortfolioIntro>
   );
 }
