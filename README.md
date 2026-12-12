@@ -135,3 +135,13 @@ akash-3d-portfolio/
 - **Hackathon Records**: Smart India Hackathon 2026 reflects university internal selection top recognition.
 - **Community Initiative**: A genuine, free, volunteer-led cross-campus network connecting students across West Bengal and India without exaggerated membership claims.
 - **Repository URLs**: All included GitHub links correspond directly to verified public repositories under `https://github.com/akashsamanta2569-a11y`.
+
+
+## Public review links
+
+- [Portfolio and downloadable résumé](https://akash-portfolio-2-0.vercel.app/)
+- [MemoryVault browser demo](https://akash-portfolio-2-0.vercel.app/memoryvault/index.html#demo)
+- [MemoryVault case study](https://akash-portfolio-2-0.vercel.app/memoryvault/case-study.html)
+- [Browser demo source, architecture and setup](public/memoryvault/README.md)
+- [Original MemoryVault application](https://memoryvault-ai-one.vercel.app/)
+- [LandGuard frontend](https://landguard-ai-frontend.vercel.app/)

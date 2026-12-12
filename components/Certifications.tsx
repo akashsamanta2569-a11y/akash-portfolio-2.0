@@ -23,7 +23,7 @@ export default function Certifications({
             <span className="section-eyebrow">CREDENTIALS // CERTIFICATIONS</span>
             <h2 className="section-heading">
               Verified <br />
-              <span className="heading-italic">Certifications.</span>
+              <span className="heading-italic">Certificates.</span>
             </h2>
           </div>
           <p className="section-head-desc">
@@ -72,7 +72,7 @@ export default function Certifications({
                         rel="noopener noreferrer"
                         className="btn-repo-link"
                       >
-                        <span>Verify Credential</span>
+                        <span>View evidence</span>
                         <ExternalLink size={14} />
                       </a>
                     </div>

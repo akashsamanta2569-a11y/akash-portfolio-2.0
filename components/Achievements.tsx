@@ -17,19 +17,21 @@ interface Achievement {
   period: string;
   description: string;
   icon: typeof Trophy;
+  evidence?: string;
 }
 
 const ACHIEVEMENTS: Achievement[] = [
   {
     id: "sih-selection",
     badge: "Hackathon Recognition",
-    metric: "Top Scorer",
+    metric: "Selected",
     title: "Smart India Hackathon 2026 Internal Selection",
     organization: "Brainware University SIH Evaluation",
     period: "2026",
     description:
-      "LandGuard AI qualified in the university's internal SIH 2026 screening with top-scoring evaluations for geospatial AI and encroachment detection.",
+      "Team BWU LandGuard AI advanced from the university's internal SIH 2026 screening. The project explores geospatial monitoring and investigation workflows.",
     icon: ShieldCheck,
+    evidence: "https://in.linkedin.com/in/prastuti-porel-5173b737b",
   },
   {
     id: "unstop-potd",
@@ -56,13 +58,14 @@ const ACHIEVEMENTS: Achievement[] = [
   {
     id: "gfg-national-rank",
     badge: "National Standing",
-    metric: "#47",
+    metric: "Completed",
     title: "GeeksforGeeks Campus Mantri — 2026 Batch",
     organization: "GeeksforGeeks India",
     period: "2026 • Completed",
     description:
-      "Achieved National Rank #47 in the 2026 Campus Mantri batch for contributions to university coding drives and technical outreach (following an earlier Level-1 milestone of #217 out of 1,600+ ambassadors).",
+      "Completed a six-month campus representative term, supporting student developer engagement at Brainware University.",
     icon: Trophy,
+    evidence: "https://in.linkedin.com/in/akash-samanta-a3331b371",
   },
   {
     id: "gsa-winner",
@@ -85,6 +88,7 @@ const ACHIEVEMENTS: Achievement[] = [
     description:
       "Designated as Google Student Ambassador West Bengal Connector 2027 alongside prior 2026 Google Student Ambassador selection.",
     icon: Sparkles,
+    evidence: "https://in.linkedin.com/in/souptik-chatterjee",
   },
 ];
 
@@ -102,7 +106,7 @@ export default function Achievements() {
             </h2>
           </div>
           <p className="section-head-desc">
-            Verified hackathon recognitions, coding consistency streaks, and competitive ambassador standings.
+            Hackathon, coding, and campus milestones.
           </p>
         </div>
 
@@ -132,10 +136,11 @@ export default function Achievements() {
                 <p className="achievement-desc">{ach.description}</p>
 
                 <div className="achievement-footer">
-                  <span className="verified-tag">
-                    <CheckCircle size={13} />
-                    <span>Verified Milestone</span>
-                  </span>
+                  {ach.evidence && (
+                    <a className="verified-tag" href={ach.evidence} target="_blank" rel="noopener noreferrer">
+                      <CheckCircle size={14} /> View supporting activity
+                    </a>
+                  )}
                 </div>
               </div>
             );
