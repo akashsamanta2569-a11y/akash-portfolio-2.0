@@ -11,6 +11,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(PROFILE.portfolioUrl),
+  alternates: { canonical: "/" },
   title: `${PROFILE.name} — ${PROFILE.roleTitle}`,
   description:
     "Personal portfolio of Akash Samanta — B.Tech CSE (AI & ML) student at Brainware University (2025–2029). Applied ML, FastAPI backend systems, and full-stack software engineering.",
