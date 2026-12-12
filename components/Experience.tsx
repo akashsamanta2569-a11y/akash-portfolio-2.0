@@ -1,16 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Calendar,
-  Award,
-  Users,
-  Compass,
-  CheckCircle2,
-  Sparkles,
-  Shield,
-  Layers,
-} from "lucide-react";
+import { Calendar, CheckCircle2, ExternalLink, Sparkles } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
 interface ExperienceItem {
   id: string;
@@ -23,22 +15,38 @@ interface ExperienceItem {
   description: string;
   highlights: string[];
   disclaimer?: string;
+  communityUrl?: string;
 }
 
 const EXPERIENCES: ExperienceItem[] = [
   {
-    id: "gsa",
+    id: "gsa-wb-2027",
+    role: "Google Student Ambassador West Bengal Connector 2027",
+    organization: "Google Student Ambassador Program",
+    period: "2027",
+    type: "ambassador",
+    typeLabel: "Regional Connector",
+    badge: "Confirmed 2027 Role",
+    description:
+      "Designated as Google Student Ambassador West Bengal Connector 2027 to support regional student developer outreach and campus coordination.",
+    highlights: [
+      "Connecting student developer communities across West Bengal institutions.",
+      "Supporting campus awareness around Google developer tools and learning pathways.",
+    ],
+    disclaimer: "Student Ambassador community role. Not an employee of Google.",
+  },
+  {
+    id: "gsa-2026",
     role: "Google Student Ambassador",
     organization: "Google Student Ambassador Program (India)",
     period: "2026",
     type: "ambassador",
     typeLabel: "Student Ambassador",
-    badge: "Selected • Top 10 Challenge Winner",
+    badge: "Top 10 Challenge Winner",
     description:
-      "Selected for Google's prestigious Student Ambassador program in India to foster developer culture, empower peers with Google AI technologies, and organize student-led technical workshops.",
+      "Selected for the Google Student Ambassador program in India to foster developer culture and organize student-led technical sessions on Google AI tools.",
     highlights: [
-      "Organized and promoted Gemini and Nano Banana themed student events and interactive workshops.",
-      "Helped students explore Google's latest AI developer tools, community learning pathways, and ecosystem resources.",
+      "Organized Gemini and Nano Banana themed student workshops and sessions.",
       "Recognized as one of ten national winners in the Google Ambassador fun-meet challenge.",
     ],
     disclaimer: "Student Ambassador community role. Not an employee of Google.",
@@ -47,51 +55,50 @@ const EXPERIENCES: ExperienceItem[] = [
     id: "gfg",
     role: "GeeksforGeeks Campus Mantri",
     organization: "GeeksforGeeks • Brainware University Representative",
-    period: "2026",
+    period: "2026 • Completed",
     type: "ambassador",
     typeLabel: "Campus Mantri",
-    badge: "Rank #217 / 1,600+ Nationwide",
+    badge: "National Rank #47 (2026 Batch)",
     description:
-      "Represented Brainware University as Campus Mantri, driving technical skill development, competitive programming culture, and interview preparation resources across the student community.",
+      "Completed tenure representing Brainware University as GeeksforGeeks Campus Mantri, promoting coding contests, DSA preparation, and technical skill growth.",
     highlights: [
-      "Achieved Level-1 rank #217 among 1,600+ campus ambassadors nationwide.",
-      "Promoted coding contests, DSA prep tracks, and student development opportunities across batches.",
+      "Achieved National Rank #47 in the GeeksforGeeks Campus Mantri 2026 batch.",
+      "Earlier milestone: reached Level-1 rank #217 among 1,600+ ambassadors nationwide.",
       "Qualified for and received the official GeeksforGeeks Campus Mantri welcome kit.",
     ],
-    disclaimer: "Campus leadership role. Not an employee of GeeksforGeeks.",
+    disclaimer: "Completed campus leadership role. Not an employee of GeeksforGeeks.",
   },
   {
     id: "iit-kgp",
     role: "Campus Ambassador — Kshitij 2027",
-    organization: "IIT Kharagpur • Asia's Largest Techno-Management Fest",
+    organization: "IIT Kharagpur • Techno-Management Fest",
     period: "2027 Campaign",
     type: "ambassador",
     typeLabel: "Outreach Ambassador",
-    badge: "Campus Outreach Lead",
+    badge: "Campus Outreach",
     description:
-      "Selected as Campus Ambassador supporting outreach and student participation for Kshitij, the annual techno-management symposium of IIT Kharagpur.",
+      "Selected as Campus Ambassador supporting student outreach and workshop participation for Kshitij, the annual techno-management symposium of IIT Kharagpur.",
     highlights: [
-      "Helped connect interested university students with technical workshops, robotics challenges, and flagship events.",
-      "Participated actively in campus ambassador networking and inter-university technical community initiatives.",
-      "Facilitated workshop registrations and information sessions for aspiring participants.",
+      "Connected university peers with technical workshops, robotics challenges, and flagship events.",
+      "Facilitated registrations and inter-college participation drives.",
     ],
     disclaimer: "External outreach ambassador. Not an IIT Kharagpur student or employee.",
   },
   {
-    id: "community-network",
-    role: "Founder & Community Organizer",
-    organization: "Student Community Initiative (Cross-University Network)",
+    id: "campusx-community",
+    role: "Founder & Organizer — CampusX",
+    organization: "CampusX • Cross-University Student Community",
     period: "Ongoing",
     type: "community",
     typeLabel: "Community Initiative",
-    badge: "Volunteer-Led Initiative",
+    badge: "Volunteer-Led",
     description:
-      "Spearheading a volunteer-based cross-university student network, initially focused on West Bengal with an ambitious India-wide scope to democratize tech opportunities.",
+      "Coordinating CampusX, a volunteer cross-university student group sharing vetted hackathons, workshops, and coding sprint updates across colleges.",
     highlights: [
-      "Curating and sharing high-signal hackathons, college events, workshops, and ambassador openings.",
-      "Highlighting competitive challenges including Unstop and Matiks problem sprints.",
-      "Encouraging student representatives from different colleges to collaborate, cross-pollinate ideas, and build together.",
+      "Surfacing relevant hackathons and coding contests including Unstop and Matiks sprints.",
+      "Encouraging inter-college team formation and peer collaboration.",
     ],
+    communityUrl: PROFILE.communityUrl,
   },
   {
     id: "cyber-club",
@@ -102,10 +109,10 @@ const EXPERIENCES: ExperienceItem[] = [
     typeLabel: "Campus Community",
     badge: "Active Contributor",
     description:
-      "Active member of the campus Cyber Club and contributor to student leadership, technical bootcamps, and developer initiatives.",
+      "Active member of the campus Cyber Club contributing to peer learning sessions on Linux, cybersecurity fundamentals, and backend scripting.",
     highlights: [
-      "Participated in peer learning circles focusing on cybersecurity fundamentals, Linux, and backend scripting.",
-      "Contributed to organizing university tech events and collaborative hackathon preparation sessions.",
+      "Participated in peer technical study circles and hackathon prep sessions.",
+      "Supported student-run technical events on campus.",
     ],
   },
 ];
@@ -124,67 +131,65 @@ export default function Experience() {
         {/* Section Header */}
         <div className="section-head">
           <div>
-            <span className="section-eyebrow">TRACK RECORD // 02</span>
+            <span className="section-eyebrow">EXPERIENCE &amp; LEADERSHIP // 05</span>
             <h2 className="section-heading">
               Experience &amp; <br />
               <span className="heading-italic">Leadership.</span>
             </h2>
           </div>
           <p className="section-head-desc">
-            Student leadership roles, campus ambassador initiatives, and community organizing across leading developer ecosystems.
+            Concise record of student ambassador programs, campus leadership, and volunteer community coordination.
           </p>
         </div>
 
         {/* Filter Pills */}
-        <div className="filter-pill-row" role="tablist" aria-label="Experience filters">
+        <div className="filter-pill-row" role="group" aria-label="Filter experience by type">
           <button
             type="button"
             className={`filter-pill ${filter === "all" ? "active" : ""}`}
             onClick={() => setFilter("all")}
-            aria-selected={filter === "all"}
+            aria-pressed={filter === "all"}
           >
-            All Initiatives ({EXPERIENCES.length})
+            All Roles ({EXPERIENCES.length})
           </button>
           <button
             type="button"
             className={`filter-pill ${filter === "ambassador" ? "active" : ""}`}
             onClick={() => setFilter("ambassador")}
-            aria-selected={filter === "ambassador"}
+            aria-pressed={filter === "ambassador"}
           >
-            Ambassadorships (3)
+            Ambassadorships ({EXPERIENCES.filter((e) => e.type === "ambassador").length})
           </button>
           <button
             type="button"
             className={`filter-pill ${filter === "community" ? "active" : ""}`}
             onClick={() => setFilter("community")}
-            aria-selected={filter === "community"}
+            aria-pressed={filter === "community"}
           >
-            Community Network (1)
+            CampusX Community
           </button>
           <button
             type="button"
             className={`filter-pill ${filter === "leadership" ? "active" : ""}`}
             onClick={() => setFilter("leadership")}
-            aria-selected={filter === "leadership"}
+            aria-pressed={filter === "leadership"}
           >
-            University Clubs (1)
+            University Clubs
           </button>
         </div>
 
-        {/* Interactive Vertical Timeline */}
+        {/* Vertical Timeline */}
         <div className="timeline-container">
           <div className="timeline-spine" />
 
           <div className="timeline-items">
             {filteredExperiences.map((exp, index) => (
               <div key={exp.id} className="timeline-item">
-                {/* Timeline Node Point */}
                 <div className="timeline-node">
                   <div className="node-dot" />
-                  <span className="node-index">0{index + 1}</span>
+                  <span className="node-index">{String(index + 1).padStart(2, "0")}</span>
                 </div>
 
-                {/* Timeline Card */}
                 <div className="timeline-card">
                   <div className="card-top-row">
                     <div className="card-primary-meta">
@@ -217,6 +222,21 @@ export default function Experience() {
                     ))}
                   </div>
 
+                  {exp.communityUrl && (
+                    <div className="card-community-action">
+                      <a
+                        href={exp.communityUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn-repo-link"
+                        aria-label="View CampusX community"
+                      >
+                        <ExternalLink size={13} />
+                        <span>View Community</span>
+                      </a>
+                    </div>
+                  )}
+
                   {exp.disclaimer && (
                     <div className="card-disclaimer">
                       <span className="disclaimer-label">Note:</span> {exp.disclaimer}
@@ -231,4 +251,3 @@ export default function Experience() {
     </section>
   );
 }
-

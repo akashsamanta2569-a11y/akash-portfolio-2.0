@@ -2,7 +2,7 @@
 
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Float } from "@react-three/drei";
-import { useRef, useMemo, useState, useEffect } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 export type SculptureMode = "orbital" | "prismatic" | "harmonic";
@@ -19,10 +19,12 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
   const innerKnotRef = useRef<THREE.Mesh>(null);
   const coreRef = useRef<THREE.Mesh>(null);
   const satellitesRef = useRef<THREE.Group>(null);
+  const elapsedRef = useRef(0);
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     if (isPaused) return;
-    const t = clock.getElapsedTime();
+    elapsedRef.current += Math.min(delta, 0.05);
+    const t = elapsedRef.current;
 
     if (innerKnotRef.current) {
       innerKnotRef.current.rotation.x = t * 0.25;
@@ -47,9 +49,8 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
 
   return (
     <group>
-      {/* Central Torus Knot */}
       <mesh ref={innerKnotRef} scale={1.05}>
-        <torusKnotGeometry args={[0.95, 0.26, 160, 24, 2, 3]} />
+        <torusKnotGeometry args={[0.95, 0.26, 140, 22, 2, 3]} />
         <meshPhysicalMaterial
           color="#8B7DF0"
           roughness={0.18}
@@ -61,9 +62,8 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
         />
       </mesh>
 
-      {/* Pulsing Core Sphere */}
       <mesh ref={coreRef} scale={0.42}>
-        <sphereGeometry args={[1, 32, 32]} />
+        <sphereGeometry args={[1, 28, 28]} />
         <meshStandardMaterial
           color="#705FE8"
           roughness={0.1}
@@ -72,9 +72,8 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
         />
       </mesh>
 
-      {/* Primary Tilted Orbital Ring */}
       <mesh ref={outerRingRef} rotation={[1.1, 0.2, 0]}>
-        <torusGeometry args={[2.05, 0.024, 16, 140]} />
+        <torusGeometry args={[2.05, 0.024, 16, 120]} />
         <meshStandardMaterial
           color="#9E91F5"
           metalness={0.65}
@@ -83,9 +82,8 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
         />
       </mesh>
 
-      {/* Secondary Crossed Ring */}
       <mesh ref={midRingRef} rotation={[-0.4, 0.95, 0.6]}>
-        <torusGeometry args={[1.75, 0.016, 16, 140]} />
+        <torusGeometry args={[1.75, 0.016, 16, 120]} />
         <meshStandardMaterial
           color="#B4A9FA"
           metalness={0.5}
@@ -94,9 +92,8 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
         />
       </mesh>
 
-      {/* Tertiary Thin Ring */}
       <mesh rotation={[0.5, -0.6, 1.2]}>
-        <torusGeometry args={[2.3, 0.009, 16, 120]} />
+        <torusGeometry args={[2.3, 0.009, 16, 100]} />
         <meshStandardMaterial
           color="#C7BFFC"
           metalness={0.4}
@@ -105,7 +102,6 @@ function OrbitalSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefram
         />
       </mesh>
 
-      {/* Orbiting Satellites */}
       <group ref={satellitesRef}>
         <mesh position={[2.05, 0.3, 0]}>
           <sphereGeometry args={[0.075, 16, 16]} />
@@ -128,10 +124,12 @@ function PrismaticSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefr
   const crystalRef = useRef<THREE.Mesh>(null);
   const wireCageRef = useRef<THREE.Mesh>(null);
   const haloRef = useRef<THREE.Mesh>(null);
+  const elapsedRef = useRef(0);
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     if (isPaused) return;
-    const t = clock.getElapsedTime();
+    elapsedRef.current += Math.min(delta, 0.05);
+    const t = elapsedRef.current;
 
     if (crystalRef.current) {
       crystalRef.current.rotation.x = t * 0.22;
@@ -148,7 +146,6 @@ function PrismaticSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefr
 
   return (
     <group>
-      {/* Central Faceted Icosahedron */}
       <mesh ref={crystalRef} scale={1.2}>
         <icosahedronGeometry args={[1, 0]} />
         <meshPhysicalMaterial
@@ -162,7 +159,6 @@ function PrismaticSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefr
         />
       </mesh>
 
-      {/* Outer Wireframe Cage */}
       <mesh ref={wireCageRef} scale={1.75}>
         <dodecahedronGeometry args={[1, 0]} />
         <meshStandardMaterial
@@ -173,9 +169,8 @@ function PrismaticSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefr
         />
       </mesh>
 
-      {/* Floating Equatorial Halo */}
       <mesh ref={haloRef} rotation={[Math.PI / 3, 0, 0]}>
-        <torusGeometry args={[2.2, 0.02, 16, 120]} />
+        <torusGeometry args={[2.2, 0.02, 16, 100]} />
         <meshStandardMaterial color="#B0A4F8" metalness={0.6} roughness={0.2} />
       </mesh>
     </group>
@@ -188,10 +183,12 @@ function HarmonicSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefra
   const ring3 = useRef<THREE.Mesh>(null);
   const ring4 = useRef<THREE.Mesh>(null);
   const orb = useRef<THREE.Mesh>(null);
+  const elapsedRef = useRef(0);
 
-  useFrame(({ clock }) => {
+  useFrame((_, delta) => {
     if (isPaused) return;
-    const t = clock.getElapsedTime();
+    elapsedRef.current += Math.min(delta, 0.05);
+    const t = elapsedRef.current;
 
     if (ring1.current) ring1.current.rotation.x = t * 0.35;
     if (ring2.current) ring2.current.rotation.y = t * 0.28;
@@ -217,11 +214,11 @@ function HarmonicSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefra
         <meshStandardMaterial color="#9487F2" metalness={0.6} roughness={0.25} wireframe={wireframe} />
       </mesh>
       <mesh ref={ring3} rotation={[0, 0.5, 0.3]}>
-        <torusGeometry args={[1.9, 0.025, 16, 120]} />
+        <torusGeometry args={[1.9, 0.025, 16, 100]} />
         <meshStandardMaterial color="#AEA3FA" metalness={0.5} roughness={0.3} wireframe={wireframe} />
       </mesh>
       <mesh ref={ring4} rotation={[0.8, -0.4, 0.2]}>
-        <torusGeometry args={[2.25, 0.018, 16, 140]} />
+        <torusGeometry args={[2.25, 0.018, 16, 110]} />
         <meshStandardMaterial color="#C8C0FD" metalness={0.4} roughness={0.35} wireframe={wireframe} />
       </mesh>
       <mesh ref={orb}>
@@ -232,13 +229,20 @@ function HarmonicSculpture({ isPaused, wireframe }: { isPaused: boolean; wirefra
   );
 }
 
-function FloatingParticles({ count = 45 }: { count?: number }) {
+function FloatingParticles({
+  count = 36,
+  isPaused,
+}: {
+  count?: number;
+  isPaused: boolean;
+}) {
   const points = useMemo(() => {
     const coords = new Float32Array(count * 3);
     for (let i = 0; i < count; i++) {
-      const theta = Math.random() * Math.PI * 2;
-      const phi = Math.acos(Math.random() * 2 - 1);
-      const r = 2.4 + Math.random() * 1.8;
+      // Deterministic spherical distribution to avoid unpredictable layout variance
+      const theta = ((i * 137.5) % 360) * (Math.PI / 180);
+      const phi = Math.acos(1 - (2 * (i + 0.5)) / count);
+      const r = 2.5 + ((i * 17) % 10) * 0.16;
       coords[i * 3] = r * Math.sin(phi) * Math.cos(theta);
       coords[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
       coords[i * 3 + 2] = r * Math.cos(phi);
@@ -247,10 +251,12 @@ function FloatingParticles({ count = 45 }: { count?: number }) {
   }, [count]);
 
   const pointsRef = useRef<THREE.Points>(null);
+  const elapsedRef = useRef(0);
 
-  useFrame(({ clock }) => {
-    if (!pointsRef.current) return;
-    const t = clock.getElapsedTime();
+  useFrame((_, delta) => {
+    if (isPaused || !pointsRef.current) return;
+    elapsedRef.current += Math.min(delta, 0.05);
+    const t = elapsedRef.current;
     pointsRef.current.rotation.y = t * 0.04;
     pointsRef.current.rotation.x = Math.sin(t * 0.05) * 0.06;
   });
@@ -258,10 +264,7 @@ function FloatingParticles({ count = 45 }: { count?: number }) {
   return (
     <points ref={pointsRef}>
       <bufferGeometry>
-        <bufferAttribute
-          attach="attributes-position"
-          args={[points, 3]}
-        />
+        <bufferAttribute attach="attributes-position" args={[points, 3]} />
       </bufferGeometry>
       <pointsMaterial
         size={0.038}
@@ -279,9 +282,8 @@ function SceneRoot({ mode, isPaused, wireframe }: SculptureProps) {
   const targetRotation = useRef({ x: 0.15, y: -0.2 });
 
   useFrame(({ pointer }) => {
-    if (!containerRef.current) return;
+    if (isPaused || !containerRef.current) return;
 
-    // Smooth lerp following mouse pointer
     targetRotation.current.y = pointer.x * 0.45;
     targetRotation.current.x = 0.15 - pointer.y * 0.35;
 
@@ -301,8 +303,8 @@ function SceneRoot({ mode, isPaused, wireframe }: SculptureProps) {
     <group ref={containerRef} rotation={[0.15, -0.2, 0]}>
       <Float
         speed={isPaused ? 0 : 1.8}
-        rotationIntensity={0.18}
-        floatIntensity={0.4}
+        rotationIntensity={isPaused ? 0 : 0.18}
+        floatIntensity={isPaused ? 0 : 0.4}
       >
         {mode === "orbital" && (
           <OrbitalSculpture isPaused={isPaused} wireframe={wireframe} />
@@ -313,7 +315,7 @@ function SceneRoot({ mode, isPaused, wireframe }: SculptureProps) {
         {mode === "harmonic" && (
           <HarmonicSculpture isPaused={isPaused} wireframe={wireframe} />
         )}
-        <FloatingParticles count={40} />
+        <FloatingParticles count={36} isPaused={isPaused} />
       </Float>
     </group>
   );
@@ -327,13 +329,11 @@ export default function Scene({
   const [reducedMotion, setReducedMotion] = useState(false);
 
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-      setReducedMotion(media.matches);
-      const listener = () => setReducedMotion(media.matches);
-      media.addEventListener("change", listener);
-      return () => media.removeEventListener("change", listener);
-    }
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    setReducedMotion(media.matches);
+    const listener = () => setReducedMotion(media.matches);
+    media.addEventListener("change", listener);
+    return () => media.removeEventListener("change", listener);
   }, []);
 
   return (
@@ -346,33 +346,12 @@ export default function Scene({
         powerPreference: "high-performance",
       }}
     >
-      {/* Studio Lighting System */}
       <ambientLight intensity={1.5} color="#FAF9FE" />
-      <directionalLight
-        position={[5, 7, 6]}
-        intensity={2.8}
-        color="#FFFFFF"
-      />
-      <directionalLight
-        position={[-6, -4, -3]}
-        intensity={1.2}
-        color="#D9D4F8"
-      />
-      <pointLight
-        position={[-4, -2, 3]}
-        intensity={35}
-        color="#8B7DF0"
-        distance={15}
-      />
-      <pointLight
-        position={[3, 4, -3]}
-        intensity={22}
-        color="#A79CF8"
-        distance={14}
-      />
-      <hemisphereLight
-        args={["#FFFFFF", "#EBE8F8", 1.1]}
-      />
+      <directionalLight position={[5, 7, 6]} intensity={2.8} color="#FFFFFF" />
+      <directionalLight position={[-6, -4, -3]} intensity={1.2} color="#D9D4F8" />
+      <pointLight position={[-4, -2, 3]} intensity={35} color="#8B7DF0" distance={15} />
+      <pointLight position={[3, 4, -3]} intensity={22} color="#A79CF8" distance={14} />
+      <hemisphereLight args={["#FFFFFF", "#EBE8F8", 1.1]} />
 
       <SceneRoot
         mode={mode}

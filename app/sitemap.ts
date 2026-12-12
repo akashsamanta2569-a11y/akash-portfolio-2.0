@@ -1,13 +1,13 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { PROFILE } from "../data/profile";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
-      url: 'https://akashsamanta.vercel.app',
+      url: PROFILE.portfolioUrl,
       lastModified: new Date(),
-      changeFrequency: 'monthly',
+      changeFrequency: "monthly",
       priority: 1.0,
     },
   ];
 }
-

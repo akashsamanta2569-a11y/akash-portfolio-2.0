@@ -1,16 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Code2,
-  Server,
-  Layout,
-  Database,
-  Cpu,
-  Wrench,
-  Check,
-  Sparkles,
-} from "lucide-react";
+import { Code2, Cpu, Database, Layout, Server, Wrench } from "lucide-react";
 
 interface SkillCategory {
   id: string;
@@ -29,7 +20,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Code2,
     items: ["Python", "C", "C++", "JavaScript", "TypeScript", "SQL"],
     description:
-      "Deep foundation in Python for backend engineering and machine learning; C/C++ for systems concepts and data structures; modern TypeScript for type-safe applications.",
+      "Python for backend APIs and ML pipelines; C/C++ for systems and data structures; TypeScript and JavaScript for full-stack web interfaces.",
   },
   {
     id: "backend",
@@ -38,16 +29,16 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Server,
     items: ["FastAPI", "Flask", "RESTful APIs", "JWT Authentication", "Middleware", "Pydantic"],
     description:
-      "Designing scalable asynchronous endpoints in FastAPI, secure token authentication with JWT, schema validation, and clean layered microservices.",
+      "Designing typed RESTful endpoints in FastAPI and Flask with JWT authentication, schema validation, and modular service layers.",
   },
   {
     id: "frontend",
     title: "Frontend & UI Systems",
     subtitle: "Client interfaces & tooling",
     icon: Layout,
-    items: ["Next.js", "React", "Tailwind CSS", "Streamlit", "HTML5 / CSS3", "Responsive Design"],
+    items: ["Next.js", "React", "Streamlit", "HTML5 / CSS3", "Responsive Design"],
     description:
-      "Building fast, accessible client experiences with Next.js App Router, React, and modular styling. Crafting data dashboards with Streamlit for rapid ML evaluation.",
+      "Building responsive, accessible web applications with Next.js App Router, React, and Streamlit for ML model demos.",
   },
   {
     id: "databases",
@@ -56,7 +47,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Database,
     items: ["PostgreSQL", "MongoDB", "SQLite", "Supabase", "SQLAlchemy", "Data Modeling"],
     description:
-      "Schema design, indexing, and ORM integration across relational engines (PostgreSQL, SQLite) and document stores (MongoDB, Supabase).",
+      "Schema modeling, ORM queries with SQLAlchemy, and persistence across PostgreSQL, SQLite, MongoDB, and Supabase.",
   },
   {
     id: "aiml",
@@ -72,7 +63,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
       "Edge Impulse",
     ],
     description:
-      "Data preprocessing, statistical analysis, computer vision pipelines, and embedded model inference exploring edge AI paradigms.",
+      "Supervised modeling with Scikit-learn, tabular data pipelines with Pandas and NumPy, computer vision in OpenCV, and embedded model inference.",
   },
   {
     id: "tools",
@@ -81,7 +72,7 @@ const SKILL_CATEGORIES: SkillCategory[] = [
     icon: Wrench,
     items: ["Git", "GitHub", "VS Code", "Docker", "Google Cloud Fundamentals", "Linux CLI"],
     description:
-      "Version control workflows, containerization basics with Docker, cloud fundamentals, and command-line efficiency.",
+      "Version control workflows, containerization with Docker, cloud fundamentals, and Linux command-line tooling.",
   },
 ];
 
@@ -99,24 +90,24 @@ export default function Skills() {
         {/* Section Header */}
         <div className="section-head">
           <div>
-            <span className="section-eyebrow">CAPABILITIES // 04</span>
+            <span className="section-eyebrow">CAPABILITIES // 03</span>
             <h2 className="section-heading">
               Technical <br />
               <span className="heading-italic">Toolkit.</span>
             </h2>
           </div>
           <p className="section-head-desc">
-            Organized by engineering discipline. No arbitrary percentages — only tested technologies actively applied in real projects and hackathons.
+            Organized by engineering discipline. Only verified technologies actively used across projects and prototypes.
           </p>
         </div>
 
         {/* Filter Navigation */}
-        <div className="filter-pill-row" role="tablist" aria-label="Skills categories">
+        <div className="filter-pill-row" role="group" aria-label="Filter skills by discipline">
           <button
             type="button"
             className={`filter-pill ${activeGroup === "all" ? "active" : ""}`}
             onClick={() => setActiveGroup("all")}
-            aria-selected={activeGroup === "all"}
+            aria-pressed={activeGroup === "all"}
           >
             All Disciplines ({SKILL_CATEGORIES.length})
           </button>
@@ -126,7 +117,7 @@ export default function Skills() {
               type="button"
               className={`filter-pill ${activeGroup === cat.id ? "active" : ""}`}
               onClick={() => setActiveGroup(cat.id)}
-              aria-selected={activeGroup === cat.id}
+              aria-pressed={activeGroup === cat.id}
             >
               {cat.title}
             </button>
@@ -144,7 +135,9 @@ export default function Skills() {
                     <Icon size={20} />
                   </div>
                   <div>
-                    <span className="skill-card-num">0{idx + 1} // DOMAIN</span>
+                    <span className="skill-card-num">
+                      {String(idx + 1).padStart(2, "0")} {"//"} DOMAIN
+                    </span>
                     <h3 className="skill-card-title">{cat.title}</h3>
                     <div className="skill-card-subtitle">{cat.subtitle}</div>
                   </div>
@@ -152,7 +145,6 @@ export default function Skills() {
 
                 <p className="skill-card-desc">{cat.description}</p>
 
-                {/* Items Pill Matrix */}
                 <div className="skill-pills-wrap">
                   {cat.items.map((skill) => (
                     <div key={skill} className="skill-item-pill">
@@ -169,4 +161,3 @@ export default function Skills() {
     </section>
   );
 }
-

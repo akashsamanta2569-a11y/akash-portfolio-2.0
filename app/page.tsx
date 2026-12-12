@@ -1,77 +1,61 @@
-"use client";
-
-import { useEffect } from "react";
 import PortfolioIntro from "../components/PortfolioIntro";
 import Navbar from "../components/Navbar";
 import Hero from "../components/Hero";
 import Philosophy from "../components/Philosophy";
 import About from "../components/About";
-import Experience from "../components/Experience";
 import Projects from "../components/Projects";
 import Skills from "../components/Skills";
 import Achievements from "../components/Achievements";
-import Community from "../components/Community";
+import Experience from "../components/Experience";
+import Certifications from "../components/Certifications";
+import Articles from "../components/Articles";
 import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import ScrollRevealObserver from "../components/ScrollRevealObserver";
+import { PROJECTS } from "../data/projects";
+import { CERTIFICATIONS } from "../data/certifications";
+import { ARTICLES } from "../data/articles";
+import { getAvailableResumePath, getExistingPublicAssets } from "../lib/assets";
 
 export default function Home() {
-  useEffect(() => {
-    // Subtle IntersectionObserver for element reveals
-    if (typeof window === "undefined") return;
+  const resumePath = getAvailableResumePath();
 
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const screenshotPaths = PROJECTS.map((p) => p.screenshotPath);
+  const certImagePaths = CERTIFICATIONS.map((c) => c.credentialImage).filter(
+    (img): img is string => Boolean(img)
+  );
+  const existingAssets = getExistingPublicAssets([
+    ...screenshotPaths,
+    ...certImagePaths,
+  ]);
 
-    if (prefersReducedMotion) {
-      document.querySelectorAll(".reveal").forEach((el) => {
-        el.classList.add("is-visible");
-      });
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.1,
-        rootMargin: "0px 0px -40px 0px",
-      }
-    );
-
-    const elements = document.querySelectorAll(
-      ".philosophy-card, .timeline-item, .project-card, .skill-category-card, .achievement-card, .community-pillar-card"
-    );
-
-    elements.forEach((el) => {
-      el.classList.add("reveal");
-      observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
+  const hasCertifications = CERTIFICATIONS.length > 0;
+  const hasArticles = ARTICLES.length > 0;
 
   return (
     <PortfolioIntro>
-      <Navbar />
+      <a href="#main-content" className="skip-link">
+        Skip to main content
+      </a>
+      <Navbar
+        hasCertifications={hasCertifications}
+        hasArticles={hasArticles}
+        resumePath={resumePath}
+      />
       <main id="main-content">
-        <Hero />
+        <Hero resumePath={resumePath} />
         <Philosophy />
-        <About />
-        <Experience />
-        <Projects />
+        <About resumePath={resumePath} />
+        <Projects existingScreenshots={existingAssets} />
         <Skills />
         <Achievements />
-        <Community />
+        <Experience />
+        <Certifications items={CERTIFICATIONS} existingImages={existingAssets} />
+        <Articles items={ARTICLES} />
         <Contact />
       </main>
       <Footer />
+      <ScrollRevealObserver />
     </PortfolioIntro>
   );
 }

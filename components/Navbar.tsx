@@ -1,32 +1,60 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { ArrowUpRight, Menu, X, Sparkles } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Download, Menu, X } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
-const NAV_ITEMS = [
-  { label: "Home", href: "#top" },
-  { label: "About", href: "#about" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Achievements", href: "#achievements" },
-  { label: "Community", href: "#community" },
-  { label: "Contact", href: "#contact" },
-];
+interface NavbarProps {
+  hasCertifications?: boolean;
+  hasArticles?: boolean;
+  resumePath?: string | null;
+}
 
-export default function Navbar() {
+export default function Navbar({
+  hasCertifications = false,
+  hasArticles = false,
+  resumePath = null,
+}: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState("top");
+
+  const navItems = useMemo(() => {
+    const items = [
+      { label: "Home", href: "#top" },
+      { label: "About", href: "#about" },
+      { label: "Projects", href: "#projects" },
+      { label: "Skills", href: "#skills" },
+      { label: "Achievements", href: "#achievements" },
+      { label: "Experience", href: "#experience" },
+    ];
+
+    if (hasCertifications) {
+      items.push({ label: "Certifications", href: "#certifications" });
+    }
+    if (hasArticles) {
+      items.push({ label: "Articles", href: "#articles" });
+    }
+
+    items.push({ label: "Contact", href: "#contact" });
+
+    return items;
+  }, [hasCertifications, hasArticles]);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
 
-      // Simple active section detection
-      const sections = NAV_ITEMS.map((item) => item.href.substring(1));
-      const scrollPos = window.scrollY + 200;
+      const sections = navItems.map((item) => item.href.substring(1));
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
 
+      if (nearBottom && sections.length > 0) {
+        setActiveSection(sections[sections.length - 1]);
+        return;
+      }
+
+      const scrollPos = window.scrollY + 180;
       for (let i = sections.length - 1; i >= 0; i--) {
         const el = document.getElementById(sections[i]);
         if (el && el.offsetTop <= scrollPos) {
@@ -36,11 +64,11 @@ export default function Navbar() {
       }
     };
 
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  }, [navItems]);
 
-  // Close menu on ESC key
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") setMenuOpen(false);
@@ -49,13 +77,8 @@ export default function Navbar() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, []);
 
-  // Prevent background scroll when mobile menu is open
   useEffect(() => {
-    if (menuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
-      document.body.style.overflow = "";
-    }
+    document.body.style.overflow = menuOpen ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
     };
@@ -65,22 +88,24 @@ export default function Navbar() {
     <header className={`site-header-outer ${scrolled ? "scrolled" : ""}`}>
       <div className="site-header wrap">
         {/* Brand Logo */}
-        <a href="#top" className="logo" aria-label="Akash Samanta - Back to top">
-          akash<span className="logo-dot">.</span>
+        <a href="#top" className="logo" aria-label={`${PROFILE.name} - Back to top`}>
+          {PROFILE.shortBrand}
+          <span className="logo-dot">.</span>
         </a>
 
         {/* Desktop Navigation Links */}
         <nav className="desktop-nav" aria-label="Main Navigation">
-          {NAV_ITEMS.map((item) => {
+          {navItems.map((item) => {
             const isActive = activeSection === item.href.substring(1);
             return (
               <a
                 key={item.href}
                 href={item.href}
                 className={`nav-link ${isActive ? "active" : ""}`}
+                aria-current={isActive ? "location" : undefined}
               >
                 {item.label}
-                {isActive && <span className="nav-indicator" />}
+                {isActive && <span className="nav-indicator" aria-hidden="true" />}
               </a>
             );
           })}
@@ -88,10 +113,22 @@ export default function Navbar() {
 
         {/* Header Right Actions */}
         <div className="header-actions">
-          <div className="header-status-pill" title="Current Status">
-            <span className="live-dot" />
-            <span className="status-text">Available 2026</span>
+          <div className="header-status-pill" title="Availability">
+            <span className="live-dot" aria-hidden="true" />
+            <span className="status-text">{PROFILE.availabilityBadge}</span>
           </div>
+
+          {resumePath && (
+            <a
+              href={resumePath}
+              download
+              className="btn-header-resume"
+              title="Download Résumé"
+            >
+              <Download size={13} />
+              <span>Résumé</span>
+            </a>
+          )}
 
           <a href="#contact" className="btn-header-cta">
             <span>Let&apos;s talk</span>
@@ -104,6 +141,7 @@ export default function Navbar() {
             className="mobile-toggle"
             onClick={() => setMenuOpen(!menuOpen)}
             aria-expanded={menuOpen}
+            aria-controls="mobile-nav-drawer"
             aria-label={menuOpen ? "Close menu" : "Open navigation menu"}
           >
             {menuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -120,7 +158,12 @@ export default function Navbar() {
         />
       )}
 
-      <div className={`mobile-nav-drawer ${menuOpen ? "open" : ""}`} aria-hidden={!menuOpen}>
+      <div
+        id="mobile-nav-drawer"
+        className={`mobile-nav-drawer ${menuOpen ? "open" : ""}`}
+        aria-hidden={!menuOpen}
+        inert={!menuOpen}
+      >
         <div className="mobile-nav-header">
           <span className="mobile-nav-title">Navigation</span>
           <button
@@ -134,7 +177,7 @@ export default function Navbar() {
         </div>
 
         <nav className="mobile-nav-links" aria-label="Mobile Navigation">
-          {NAV_ITEMS.map((item, idx) => (
+          {navItems.map((item, idx) => (
             <a
               key={item.href}
               href={item.href}
@@ -143,7 +186,7 @@ export default function Navbar() {
               }`}
               onClick={() => setMenuOpen(false)}
             >
-              <span className="mobile-nav-num">0{idx + 1}</span>
+              <span className="mobile-nav-num">{String(idx + 1).padStart(2, "0")}</span>
               <span className="mobile-nav-label">{item.label}</span>
               <ArrowUpRight size={16} className="mobile-nav-arrow" />
             </a>
@@ -152,19 +195,30 @@ export default function Navbar() {
 
         <div className="mobile-drawer-footer">
           <div className="mobile-status-row">
-            <span className="live-dot" />
-            <span>Open for 2026 internships & engineering roles</span>
+            <span className="live-dot" aria-hidden="true" />
+            <span>Open for 2027 internships &amp; engineering roles</span>
           </div>
+          {resumePath && (
+            <a
+              href={resumePath}
+              download
+              className="btn btn-secondary btn-block"
+              onClick={() => setMenuOpen(false)}
+            >
+              <Download size={16} />
+              <span>Download Résumé</span>
+            </a>
+          )}
           <a
             href="#contact"
-            className="btn btn-primary w-full text-center"
+            className="btn btn-primary btn-block"
             onClick={() => setMenuOpen(false)}
           >
-            Get In Touch <ArrowUpRight size={16} />
+            <span>Get In Touch</span>
+            <ArrowUpRight size={16} />
           </a>
         </div>
       </div>
     </header>
   );
 }
-

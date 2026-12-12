@@ -1,14 +1,14 @@
 "use client";
 
-import { ArrowUp, Github, Sparkles } from "lucide-react";
+import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { PROFILE } from "../data/profile";
 
 export default function Footer() {
   const [currentTime, setCurrentTime] = useState<string>("");
 
   useEffect(() => {
     const updateTime = () => {
-      // Show West Bengal / IST (UTC+5:30) local time
       const now = new Date();
       const timeStr = now.toLocaleTimeString("en-US", {
         timeZone: "Asia/Kolkata",
@@ -33,34 +33,34 @@ export default function Footer() {
   return (
     <footer className="site-footer">
       <div className="wrap footer-inner">
-        {/* Top Footer Row */}
         <div className="footer-top-row">
           <div className="footer-brand">
             <a href="#top" className="footer-logo">
-              akash<span className="logo-dot">.</span>
+              {PROFILE.shortBrand}
+              <span className="logo-dot">.</span>
             </a>
             <p className="footer-bio">
-              B.Tech CSE (AI &amp; ML) at Brainware University. Backend systems, applied AI, and student developer communities.
+              {PROFILE.education.degree} at {PROFILE.education.institution} ({PROFILE.education.period}).
+              Backend systems, applied AI, and full-stack software engineering.
             </p>
           </div>
 
           <div className="footer-time-box">
             <span className="time-label">LOCAL TIME (IST / WB, INDIA):</span>
             <div className="time-value">
-              <span className="time-dot" />
-              <span>{currentTime || "15:00:00 PM IST"}</span>
+              <span className="time-dot" aria-hidden="true" />
+              <span>{currentTime ? `${currentTime} IST` : "IST (UTC+5:30)"}</span>
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar */}
         <div className="footer-bottom-row">
           <div className="footer-copy">
-            © {new Date().getFullYear()} AKASH SAMANTA. ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} {PROFILE.name.toUpperCase()}. ALL RIGHTS RESERVED.
           </div>
 
           <div className="footer-tech-stack">
-            <span>BUILT WITH NEXT.JS 15 • THREE.JS • REACT THREE FIBER</span>
+            <span>BUILT WITH NEXT.JS 15 • THREE.JS • TYPESCRIPT</span>
           </div>
 
           <button
@@ -77,4 +77,3 @@ export default function Footer() {
     </footer>
   );
 }
-

@@ -2,29 +2,47 @@
 
 import { useState } from "react";
 import {
-  Mail,
+  ArrowUpRight,
+  Check,
+  Copy,
+  ExternalLink,
   Github,
   Linkedin,
-  Copy,
-  Check,
-  ArrowUpRight,
-  Send,
+  Mail,
   MessageSquare,
-  MessageCircle,
-  Sparkles,
+  RotateCcw,
+  Send,
 } from "lucide-react";
+import { CONFIRMED_SOCIAL_LINKS, PROFILE, type SocialProfileLink } from "../data/profile";
+import { CONTACT_LIMITS, isValidEmail } from "../lib/contact";
+
+function getSocialIcon(id: SocialProfileLink["id"]) {
+  switch (id) {
+    case "github":
+      return Github;
+    case "linkedin":
+      return Linkedin;
+    default:
+      return ExternalLink;
+  }
+}
 
 export default function Contact() {
   const [copied, setCopied] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formSubmitted, setFormSubmitted] = useState(false);
+  const [submittedName, setSubmittedName] = useState("");
+  const [formError, setFormError] = useState<string>("");
+  const [canRetry, setCanRetry] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
     subject: "",
     message: "",
+    website: "", // Honeypot field
   });
 
-  const contactEmail = "akashsamanta0018@gmail.com";
+  const contactEmail = PROFILE.email;
 
   const handleCopyEmail = async () => {
     try {
@@ -32,14 +50,102 @@ export default function Contact() {
       setCopied(true);
       setTimeout(() => setCopied(false), 2400);
     } catch {
-      // Fallback
+      // Clipboard API may be unavailable in restricted contexts
     }
   };
 
-  const handleFormSubmit = (e: React.FormEvent) => {
+  const submitMessage = async () => {
+    if (isSubmitting) return;
+
+    setFormError("");
+    setCanRetry(false);
+
+    const trimmedName = formData.name.trim();
+    const trimmedEmail = formData.email.trim();
+    const trimmedSubject = formData.subject.trim();
+    const trimmedMessage = formData.message.trim();
+
+    if (trimmedName.length < CONTACT_LIMITS.nameMin) {
+      setFormError(`Please enter your name (at least ${CONTACT_LIMITS.nameMin} characters).`);
+      return;
+    }
+
+    if (trimmedName.length > CONTACT_LIMITS.nameMax) {
+      setFormError(`Name must be ${CONTACT_LIMITS.nameMax} characters or fewer.`);
+      return;
+    }
+
+    if (!isValidEmail(trimmedEmail)) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
+
+    if (trimmedSubject.length > CONTACT_LIMITS.subjectMax) {
+      setFormError(`Subject must be ${CONTACT_LIMITS.subjectMax} characters or fewer.`);
+      return;
+    }
+
+    if (trimmedMessage.length < CONTACT_LIMITS.messageMin) {
+      setFormError(
+        `Please include a brief message (at least ${CONTACT_LIMITS.messageMin} characters).`
+      );
+      return;
+    }
+
+    if (trimmedMessage.length > CONTACT_LIMITS.messageMax) {
+      setFormError(`Message must be ${CONTACT_LIMITS.messageMax} characters or fewer.`);
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          subject: trimmedSubject,
+          message: trimmedMessage,
+          website: formData.website,
+        }),
+      });
+
+      const result: { ok?: boolean; error?: string } = await response
+        .json()
+        .catch(() => ({}));
+
+      if (!response.ok || !result.ok) {
+        setFormError(
+          result.error || "Unable to send your message right now. Please try again."
+        );
+        setCanRetry(response.status >= 500 || response.status === 429);
+        return;
+      }
+
+      setSubmittedName(trimmedName);
+      setFormSubmitted(true);
+      setFormData({
+        name: "",
+        email: "",
+        subject: "",
+        message: "",
+        website: "",
+      });
+    } catch {
+      setFormError("Network error while sending your message. Please try again.");
+      setCanRetry(true);
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleFormSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) return;
-    setFormSubmitted(true);
+    await submitMessage();
   };
 
   return (
@@ -47,25 +153,25 @@ export default function Contact() {
       <div className="wrap section-pad">
         <div className="contact-card-wrapper">
           <div className="contact-grid">
-            {/* Left Column: Direct Info & Editorial */}
+            {/* Left Column: Direct Info & Verified Profiles */}
             <div className="contact-editorial">
               <div className="contact-meta-eyebrow">
-                <span className="section-eyebrow">GET IN TOUCH // 07</span>
+                <span className="section-eyebrow">GET IN TOUCH // 06</span>
                 <span className="availability-tag">
                   <span className="live-dot" />
-                  <span>Available for 2027 Roles</span>
+                  <span>{PROFILE.contactAvailability}</span>
                 </span>
               </div>
 
               <h2 className="contact-heading">
                 Let&apos;s build <br />
                 <span className="heading-italic">something good.</span>
-                <span className="contact-sparkle">✳</span>
+                <span className="contact-sparkle" aria-hidden="true">✳</span>
               </h2>
 
               <p className="contact-description">
-                Whether you have an internship opportunity, an ambitious backend / AI project,
-                a hackathon team invitation, or simply want to talk tech and community building — my inbox is always open.
+                Whether you have a 2027 internship or engineering role, or an applied AI and
+                backend collaboration in mind, feel free to reach out directly.
               </p>
 
               {/* Copyable Email Box */}
@@ -99,57 +205,40 @@ export default function Contact() {
                   <a
                     href={`mailto:${contactEmail}`}
                     className="btn-mailto"
-                    title="Open mail client"
+                    title="Open email application"
+                    aria-label={`Send email to ${contactEmail}`}
                   >
-                    <ArrowUpRight size={16} />
+                    <Mail size={16} />
                   </a>
                 </div>
               </div>
 
               {/* Verified Profiles Row */}
               <div className="contact-profiles-strip">
-                <span className="profiles-label">PROFILES &amp; SOCIALS:</span>
+                <span className="profiles-label">VERIFIED PROFILES:</span>
                 <div className="profile-links-list">
-                  <a
-                    href="https://github.com/akashsamanta2569-a11y"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="profile-link-btn"
-                  >
-                    <Github size={16} />
-                    <span>GitHub</span>
-                    <ArrowUpRight size={13} />
-                  </a>
-
-                  <a
-                    href="https://chat.whatsapp.com/G59DtrCUDglIoB9hxgTAxx"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="profile-link-btn"
-                    title="Join Akash's WhatsApp Community"
-                  >
-                    <MessageCircle size={16} />
-                    <span>WP Community</span>
-                    <ArrowUpRight size={13} />
-                  </a>
-
-                  <a
-                    href="https://www.linkedin.com/in/akashsamanta"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="profile-link-btn placeholder-btn"
-                    title="LinkedIn profile placeholder"
-                  >
-                    <Linkedin size={16} />
-                    <span>LinkedIn</span>
-                    <span className="profile-placeholder-tag">(Placeholder)</span>
-                    <ArrowUpRight size={13} />
-                  </a>
+                  {CONFIRMED_SOCIAL_LINKS.map((profile) => {
+                    const Icon = getSocialIcon(profile.id);
+                    return (
+                      <a
+                        key={profile.id}
+                        href={profile.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="profile-link-btn"
+                        title={profile.description || profile.label}
+                      >
+                        <Icon size={16} />
+                        <span>{profile.label}</span>
+                        <ArrowUpRight size={13} />
+                      </a>
+                    );
+                  })}
                 </div>
               </div>
             </div>
 
-            {/* Right Column: Interactive Quick Message Box */}
+            {/* Right Column: Quick Message Dispatch */}
             <div className="contact-form-column">
               <div className="contact-form-container">
                 <div className="form-top-bar">
@@ -158,14 +247,14 @@ export default function Contact() {
                 </div>
 
                 {formSubmitted ? (
-                  <div className="form-success-state">
-                    <div className="success-icon-wrap">
+                  <div className="form-success-state" role="status" aria-live="polite">
+                    <div className="success-icon-wrap" aria-hidden="true">
                       <Check size={28} />
                     </div>
-                    <h3>Message Received!</h3>
+                    <h3>Your message has been sent successfully!</h3>
                     <p>
-                      Thank you, <strong>{formData.name}</strong>. Your note has been logged.
-                      You can also reach out directly via{" "}
+                      Thank you{submittedName ? `, ${submittedName}` : ""}. Your message has been
+                      saved and I will get back to you soon. You can also reach out directly at{" "}
                       <a href={`mailto:${contactEmail}`} className="inline-email-link">
                         {contactEmail}
                       </a>
@@ -173,27 +262,48 @@ export default function Contact() {
                     </p>
                     <button
                       type="button"
-                      className="btn btn-secondary mt-4"
+                      className="btn btn-secondary form-another-btn"
                       onClick={() => {
                         setFormSubmitted(false);
-                        setFormData({ name: "", email: "", subject: "", message: "" });
+                        setSubmittedName("");
+                        setFormError("");
                       }}
                     >
                       Send Another Note
                     </button>
                   </div>
                 ) : (
-                  <form onSubmit={handleFormSubmit} className="quick-contact-form">
+                  <form onSubmit={handleFormSubmit} className="quick-contact-form" noValidate>
+                    {/* Honeypot input hidden from real users */}
+                    <div className="sr-only-honeypot" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={formData.website}
+                        onChange={(e) =>
+                          setFormData({ ...formData, website: e.target.value })
+                        }
+                      />
+                    </div>
+
                     <div className="form-group">
-                      <label htmlFor="name" className="form-label">
+                      <label htmlFor="contact-name" className="form-label">
                         Your Name
                       </label>
                       <input
-                        id="name"
+                        id="contact-name"
+                        name="name"
                         type="text"
                         required
-                        placeholder="e.g. Elena Rostova"
+                        maxLength={CONTACT_LIMITS.nameMax}
+                        autoComplete="name"
+                        placeholder="Your full name"
                         value={formData.name}
+                        disabled={isSubmitting}
                         onChange={(e) =>
                           setFormData({ ...formData, name: e.target.value })
                         }
@@ -202,15 +312,19 @@ export default function Contact() {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="email" className="form-label">
+                      <label htmlFor="contact-email" className="form-label">
                         Email Address
                       </label>
                       <input
-                        id="email"
+                        id="contact-email"
+                        name="email"
                         type="email"
                         required
-                        placeholder="e.g. elena@company.com"
+                        maxLength={CONTACT_LIMITS.emailMax}
+                        autoComplete="email"
+                        placeholder="you@example.com"
                         value={formData.email}
+                        disabled={isSubmitting}
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
@@ -219,14 +333,17 @@ export default function Contact() {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="subject" className="form-label">
+                      <label htmlFor="contact-subject" className="form-label">
                         Subject / Topic
                       </label>
                       <input
-                        id="subject"
+                        id="contact-subject"
+                        name="subject"
                         type="text"
-                        placeholder="Internship / Hackathon / Collab"
+                        maxLength={CONTACT_LIMITS.subjectMax}
+                        placeholder="Internship / Backend Role / AI Collaboration"
                         value={formData.subject}
+                        disabled={isSubmitting}
                         onChange={(e) =>
                           setFormData({ ...formData, subject: e.target.value })
                         }
@@ -235,15 +352,18 @@ export default function Contact() {
                     </div>
 
                     <div className="form-group">
-                      <label htmlFor="message" className="form-label">
+                      <label htmlFor="contact-message" className="form-label">
                         Your Message
                       </label>
                       <textarea
-                        id="message"
+                        id="contact-message"
+                        name="message"
                         required
                         rows={4}
+                        maxLength={CONTACT_LIMITS.messageMax}
                         placeholder="Tell me a bit about what you're working on or how we can collaborate..."
                         value={formData.message}
+                        disabled={isSubmitting}
                         onChange={(e) =>
                           setFormData({ ...formData, message: e.target.value })
                         }
@@ -251,8 +371,30 @@ export default function Contact() {
                       />
                     </div>
 
-                    <button type="submit" className="btn btn-primary form-submit-btn">
-                      <span>Send Direct Message</span>
+                    {formError && (
+                      <div className="form-error-banner" role="alert" aria-live="assertive">
+                        <span>{formError}</span>
+                        {canRetry && (
+                          <button
+                            type="button"
+                            className="btn-retry-error"
+                            onClick={submitMessage}
+                            disabled={isSubmitting}
+                          >
+                            <RotateCcw size={13} />
+                            <span>Retry</span>
+                          </button>
+                        )}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="btn btn-primary form-submit-btn"
+                      disabled={isSubmitting}
+                      aria-busy={isSubmitting}
+                    >
+                      <span>{isSubmitting ? "Sending message..." : "Send Direct Message"}</span>
                       <Send size={15} />
                     </button>
                   </form>
@@ -265,4 +407,3 @@ export default function Contact() {
     </section>
   );
 }
-

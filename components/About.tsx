@@ -1,15 +1,21 @@
 import Image from "next/image";
 import {
   ArrowUpRight,
-  GraduationCap,
-  MapPin,
   Award,
-  Terminal,
-  HeartHandshake,
   CheckCircle2,
+  Download,
+  GraduationCap,
+  HeartHandshake,
+  MapPin,
+  Terminal,
 } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
-export default function About() {
+interface AboutProps {
+  resumePath?: string | null;
+}
+
+export default function About({ resumePath }: AboutProps) {
   return (
     <section id="about" className="about-section">
       <div className="wrap section-pad">
@@ -18,16 +24,15 @@ export default function About() {
           <div className="about-visual-column">
             <div className="about-art-card">
               <div className="art-badge-top">
-                <span>IDENTITY // 2026</span>
+                <span>IDENTITY // 2027</span>
                 <span className="art-badge-dot" />
               </div>
 
               <div className="art-centerpiece">
-                {/* Real User Photo with Floating Cosmic Rings */}
                 <div className="art-photo-frame">
                   <Image
                     src="/akash-profile.jpg"
-                    alt="Akash Samanta — Backend Developer & AI/ML Engineer"
+                    alt={`${PROFILE.name} — ${PROFILE.roleTitle}`}
                     width={400}
                     height={400}
                     priority
@@ -43,7 +48,7 @@ export default function About() {
 
               <div className="art-caption-box">
                 <div className="art-caption-row">
-                  <span className="art-caption-title">Akash Samanta</span>
+                  <span className="art-caption-title">{PROFILE.name}</span>
                   <span className="art-verified-badge" title="Verified Profile">
                     <CheckCircle2 size={15} />
                   </span>
@@ -58,21 +63,23 @@ export default function About() {
                 <GraduationCap size={16} className="fact-icon" />
                 <div>
                   <div className="fact-label">ACADEMIC FOUNDATION</div>
-                  <div className="fact-val">B.Tech CSE (AI &amp; ML) • Brainware University</div>
+                  <div className="fact-val">
+                    {PROFILE.education.degree} • {PROFILE.education.institution} ({PROFILE.education.period})
+                  </div>
                 </div>
               </div>
               <div className="fact-item">
                 <MapPin size={16} className="fact-icon" />
                 <div>
                   <div className="fact-label">LOCATION &amp; REACH</div>
-                  <div className="fact-val">West Bengal, India • Remote &amp; Global Availability</div>
+                  <div className="fact-val">{PROFILE.location} • Remote &amp; Hybrid Availability</div>
                 </div>
               </div>
               <div className="fact-item">
                 <Terminal size={16} className="fact-icon" />
                 <div>
-                  <div className="fact-label">ENGINEERING DISCIPLINE</div>
-                  <div className="fact-val">Backend APIs, Applied ML, System Modeling</div>
+                  <div className="fact-label">ENGINEERING FOCUS</div>
+                  <div className="fact-val">Backend APIs, Applied ML, Data Pipelines</div>
                 </div>
               </div>
             </div>
@@ -81,7 +88,7 @@ export default function About() {
           {/* Right Editorial Story Column */}
           <div className="about-content-column">
             <span className="section-eyebrow">ABOUT ME // 01</span>
-            
+
             <h2 className="section-heading">
               Curious by nature.<br />
               <span className="heading-italic">Builder</span> by choice.
@@ -89,35 +96,35 @@ export default function About() {
 
             <div className="about-prose">
               <p className="lead-paragraph">
-                I am a B.Tech CSE (AI &amp; ML) student at Brainware University with an interest in
-                backend engineering, artificial intelligence, machine learning, problem solving,
-                developer communities and building practical products.
-              </p>
-              
-              <p>
-                I enjoy participating in hackathons, experimenting with new technologies, learning
-                from other developers, and helping students discover opportunities. Whether architecting
-                a resilient REST API in FastAPI, exploring computer vision for land encroachment detection,
-                or analyzing public data distributions, I care deeply about writing clean, reliable code
-                that stands up to real scrutiny.
+                I am pursuing a {PROFILE.education.degree} at {PROFILE.education.institution} (
+                {PROFILE.education.period}), focused on backend engineering, applied machine learning,
+                and practical full-stack software systems.
               </p>
 
               <p>
-                Beyond code, my drive is centered around community empowerment. As a Google Student Ambassador
-                and GeeksforGeeks Campus Mantri, I work to democratize technical knowledge and bridge
-                cross-university student talent across West Bengal and India.
+                From building regression-driven valuation APIs and cognitive caregiver platforms to
+                geospatial hackathon prototypes and data analytics dashboards, I prioritize clean
+                architecture, predictable data pipelines, and software that solves real problems.
+              </p>
+
+              <p>
+                Alongside engineering, I contribute to technical developer ecosystems through
+                student ambassador programs and peer coding initiatives while sharpening my
+                foundations in algorithms, backend design, and machine learning.
               </p>
             </div>
 
-            {/* Interactive Stats / Milestones Grid */}
+            {/* Milestones Grid */}
             <div className="about-highlights-grid">
               <div className="highlight-box">
                 <div className="highlight-header">
                   <Award size={16} className="highlight-icon" />
-                  <span className="highlight-tag">RANKING</span>
+                  <span className="highlight-tag">GFG BATCH 2026</span>
                 </div>
-                <div className="highlight-value">#217</div>
-                <div className="highlight-desc">GeeksforGeeks Campus Mantri Level-1 out of 1,600+</div>
+                <div className="highlight-value">#47</div>
+                <div className="highlight-desc">
+                  GeeksforGeeks Campus Mantri National Rank (Level-1 milestone: #217 / 1,600+)
+                </div>
               </div>
 
               <div className="highlight-box">
@@ -140,10 +147,20 @@ export default function About() {
             </div>
 
             <div className="about-footer-actions">
-              <a href="#experience" className="btn btn-primary">
-                <span>View My Journey</span>
+              <a href="#projects" className="btn btn-primary">
+                <span>Explore Projects</span>
                 <ArrowUpRight size={16} />
               </a>
+              {resumePath && (
+                <a
+                  href={resumePath}
+                  download
+                  className="btn btn-secondary"
+                >
+                  <Download size={16} />
+                  <span>Download Résumé</span>
+                </a>
+              )}
               <a
                 href="https://github.com/akashsamanta2569-a11y"
                 target="_blank"

@@ -1,12 +1,12 @@
-import { MetadataRoute } from 'next';
+import type { MetadataRoute } from "next";
+import { PROFILE } from "../data/profile";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
-      userAgent: '*',
-      allow: '/',
+      userAgent: "*",
+      allow: "/",
     },
-    sitemap: 'https://akashsamanta.vercel.app/sitemap.xml',
+    sitemap: `${PROFILE.portfolioUrl}/sitemap.xml`,
   };
 }
-
