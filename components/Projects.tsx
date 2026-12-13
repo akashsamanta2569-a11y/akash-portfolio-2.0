@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -192,6 +193,16 @@ export default function Projects({ existingScreenshots }: ProjectsProps) {
             </div>
 
             <div className="modal-body">
+              {existingScreenshots[selectedProject.screenshotPath] && (
+                <Image
+                  src={selectedProject.screenshotPath}
+                  alt={selectedProject.screenshotAlt}
+                  width={1600}
+                  height={900}
+                  sizes="(max-width: 768px) 90vw, 720px"
+                  className="project-detail-screenshot"
+                />
+              )}
               <div className="modal-section">
                 <h4>Problem Statement</h4>
                 <p>{selectedProject.problemStatement}</p>

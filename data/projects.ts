@@ -27,15 +27,45 @@ export interface ProjectData {
 
 export const PROJECTS: ProjectData[] = [
   {
-    id: "kolkata-real-estate-ai",
+    id: "memoryvault-ai",
     number: "01",
-    name: "Kolkata Real Estate AI",
-    tagline: "Residential Property Price Prediction Using Linear Regression",
+    name: "MemoryVault AI",
+    tagline: "AI-Powered Memory Support & Family Caregiver Platform",
     featured: true,
     category: "ai",
-    categoryLabel: "Flagship • Full-Stack ML",
+    categoryLabel: "Full-Stack • Applied AI",
+    status: "Browser demo available",
+    badge: "Applied AI Platform",
+    problemStatement:
+      "Individuals navigating memory gaps and their family caregivers lack a unified, secure workspace for conversational recall, shared family archives, and care routines.",
+    contribution:
+      "Architected the FastAPI service layer, MongoDB persistence model, JWT authentication, and episodic-to-semantic memory support workflows.",
+    description:
+      "The full-stack hackathon project explores personalized recall and caregiver support. The public demo shows the note capture, search, favorites and backup workflow with sample data.",
+    extendedOverview:
+      "The hackathon repository documents a Next.js frontend, FastAPI services, MongoDB, JWT and Gemini-assisted retrieval. The separate browser demo uses in-memory sample data and browser-local personal storage. JSON import validates the backup before merging records by ID.",
+    keyFeatures: [
+      "Interactive sample vault that resets on reload",
+      "Keyword search, categories and favorites",
+      "Browser-local personal notes and versioned JSON backups",
+    ],
+    techStack: ["FastAPI", "MongoDB", "JWT", "Python"],
+    screenshotPath: "/projects/memoryvault.webp",
+    screenshotAlt: "MemoryVault AI landing page for older adults and family caregivers",
+    repoUrl: "https://github.com/akashsamanta2569-a11y/memoryvault-ai",
+    liveUrl: "/memoryvault/index.html#demo",
+    accentColor: "#7C6EE6",
+    accentTint: "linear-gradient(135deg, #F2F0FC 0%, #E8E3FA 100%)",
+    monogram: "MV",
+  },
+  {
+    id: "kolkata-real-estate-ai",
+    number: "02",
+    name: "Kolkata Real Estate AI",
+    tagline: "Residential Property Price Prediction Using Linear Regression",
+    category: "ai",
+    categoryLabel: "Full-Stack ML",
     status: "Project prototype",
-    badge: "Flagship Project",
     problemStatement:
       "Homebuyers and analysts navigating Kolkata's residential market lack transparent, feature-driven baseline valuation tools beyond manual broker estimates.",
     contribution:
@@ -56,37 +86,6 @@ export const PROJECTS: ProjectData[] = [
     accentColor: "#6C5CE7",
     accentTint: "linear-gradient(135deg, #F0EEFC 0%, #E5E0FA 100%)",
     monogram: "KR",
-  },
-  {
-    id: "memoryvault-ai",
-    number: "02",
-    name: "MemoryVault AI",
-    tagline: "AI-Powered Memory Support & Family Caregiver Platform",
-    category: "ai",
-    categoryLabel: "Full-Stack • Applied AI",
-    status: "Browser demo available",
-    badge: "Applied AI Platform",
-    problemStatement:
-      "Individuals navigating memory gaps and their family caregivers lack a unified, secure workspace for conversational recall, shared family archives, and care routines.",
-    contribution:
-      "Architected the FastAPI service layer, MongoDB persistence model, JWT authentication, and episodic-to-semantic memory support workflows.",
-    description:
-      "The full-stack hackathon project explores personalized recall and caregiver support. The public demo shows the note capture, search, favorites and backup workflow with sample data.",
-    extendedOverview:
-      "The hackathon repository documents a Next.js frontend, FastAPI services, MongoDB, JWT and Gemini-assisted retrieval. The separate browser demo uses in-memory sample data and browser-local personal storage. JSON import validates the backup before merging records by ID.",
-    keyFeatures: [
-      "Interactive sample vault that resets on reload",
-      "Keyword search, categories and favorites",
-      "Browser-local personal notes and versioned JSON backups",
-    ],
-    techStack: ["FastAPI", "MongoDB", "JWT", "Python"],
-    screenshotPath: "/memoryvault/demo.webp",
-    screenshotAlt: "MemoryVault sample vault with note cards, favorites, and category filters",
-    repoUrl: "https://github.com/akashsamanta2569-a11y/memoryvault-ai",
-    liveUrl: "/memoryvault/index.html#demo",
-    accentColor: "#7C6EE6",
-    accentTint: "linear-gradient(135deg, #F2F0FC 0%, #E8E3FA 100%)",
-    monogram: "MV",
   },
   {
     id: "landguard-ai",

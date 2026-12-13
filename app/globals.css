@@ -1692,13 +1692,8 @@ textarea:focus-visible {
 }
 
 .project-cover-img {
-  object-fit: cover;
-  object-position: top center;
-  transition: transform 0.45s var(--ease-spring);
-}
-
-.project-card:hover .project-cover-img {
-  transform: scale(1.03);
+  object-fit: contain;
+  object-position: center;
 }
 
 .project-fallback-frame {
@@ -2059,6 +2054,13 @@ textarea:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 24px;
+}
+
+.project-detail-screenshot {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-md);
 }
 
 .modal-section h4 {
