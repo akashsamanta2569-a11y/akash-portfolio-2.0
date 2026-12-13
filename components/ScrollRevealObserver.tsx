@@ -7,7 +7,7 @@ export default function ScrollRevealObserver() {
     if (typeof window === "undefined") return;
 
     const elements = document.querySelectorAll(
-      ".philosophy-card, .timeline-item, .project-card, .skill-category-card, .achievement-card, .certification-card, .article-card"
+      ".philosophy-card, .timeline-item, .project-card, .skill-category-card, .achievement-card, .article-card"
     );
 
     const prefersReducedMotion = window.matchMedia(

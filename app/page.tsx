@@ -21,12 +21,21 @@ export default function Home() {
   const resumePath = getAvailableResumePath();
 
   const screenshotPaths = PROJECTS.map((p) => p.screenshotPath);
-  const certImagePaths = CERTIFICATIONS.map((c) => c.credentialImage).filter(
-    (img): img is string => Boolean(img)
+  const certImagePaths = CERTIFICATIONS.flatMap((c) =>
+    [c.thumbnail, c.certificateFile].filter((img): img is string => Boolean(img))
   );
+  const achievementCertPaths = [
+    "/certificates/iit-bombay-zerocode.webp",
+    "/certificates/cosmohack1.webp",
+    "/certificates/samsung-galaxy-ai-treasure-hunt.webp",
+    "/certificates/tata-crucible-2025.webp",
+    "/certificates/gsa-2026-semester1.webp",
+  ];
+
   const existingAssets = getExistingPublicAssets([
     ...screenshotPaths,
     ...certImagePaths,
+    ...achievementCertPaths,
   ]);
 
   const hasCertifications = CERTIFICATIONS.length > 0;
@@ -48,7 +57,7 @@ export default function Home() {
         <About resumePath={resumePath} />
         <Projects existingScreenshots={existingAssets} />
         <Skills />
-        <Achievements />
+        <Achievements existingCertificates={existingAssets} />
         <Experience />
         <Certifications items={CERTIFICATIONS} existingImages={existingAssets} />
         <Articles items={ARTICLES} />
